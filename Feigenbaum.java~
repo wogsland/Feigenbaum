@@ -1,0 +1,44 @@
+import util;
+
+class Feigenbaum {
+
+public static void main(String args[]){
+	Feigenbaum myclass = new Feigenbaum();
+	double lambda = 3;
+	System.out.println("Enter a lambda value (0 to quit):");
+	lambda = util.readDouble().doubleValue();
+	while(lambda != 0){
+		myclass.go(lambda);
+		System.out.println("Enter a lambda value (0 to quit):");
+		lambda = util.readDouble().doubleValue();
+	}//while
+}//main
+
+public void go(double lambda){ 
+
+	double seed = .5;
+	System.out.println("Begining calculation.");
+	for( int i=0 ; i<=2147483647 ; i++){
+		seed = lambda*seed*(1-seed);
+	}//forloop
+
+	double arrseed[] = new double[512];
+	boolean duplicate = false;
+	int index = 0;
+	System.out.println("The repeating sequence is:");
+	do{
+		seed = lambda*seed*(1-seed);
+		index++;
+		arrseed[index] = seed;	
+		for(int i=0 ; i<index ;i++){
+			if(seed == arrseed[i])
+				duplicate = true;
+		}
+		if(!duplicate)
+			System.out.println(seed);
+		
+	}while(!duplicate);//dowhile loop
+
+}//go
+
+}//class

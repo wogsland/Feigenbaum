@@ -1,0 +1,741 @@
+(***********************************************************************
+
+                    Mathematica-Compatible Notebook
+
+This notebook can be used on any computer system with Mathematica 4.0,
+MathReader 4.0, or any compatible application. The data for the notebook 
+starts with the line containing stars above.
+
+To get the notebook into a Mathematica-compatible application, do one of 
+the following:
+
+* Save the data starting with the line of stars above into a file
+  with a name ending in .nb, then open the file inside the application;
+
+* Copy the data starting with the line of stars above to the
+  clipboard, then use the Paste menu command inside the application.
+
+Data for notebooks contains only printable 7-bit ASCII and can be
+sent directly in email or through ftp in text mode.  Newlines can be
+CR, LF or CRLF (Unix, Macintosh or MS-DOS style).
+
+NOTE: If you modify the data for this notebook not in a Mathematica-
+compatible application, you must delete the line below containing the 
+word CacheID, otherwise Mathematica-compatible applications may try to 
+use invalid cache data.
+
+For more information on notebooks and Mathematica-compatible 
+applications, contact Wolfram Research:
+  web: http://www.wolfram.com
+  email: info@wolfram.com
+  phone: +1-217-398-0700 (U.S.)
+
+Notebook reader applications are available free of charge from 
+Wolfram Research.
+***********************************************************************)
+
+(*CacheID: 232*)
+
+
+(*NotebookFileLineBreakTest
+NotebookFileLineBreakTest*)
+(*NotebookOptionsPosition[     24289,        640]*)
+(*NotebookOutlinePosition[     25003,        665]*)
+(*  CellTagsIndexPosition[     24959,        661]*)
+(*WindowFrame->Normal*)
+
+
+
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+    \(\(T[f_]\)[x_] := \[Alpha]*f[f[x/\[Alpha]]]\), "\[IndentingNewLine]", 
+    \(f[x_] := a - b*x\^2 + c*x\^4\), "\[IndentingNewLine]", 
+    \(Simplify[Series[\(T[f]\)[x], {x, 0, 4}]]\), "\[IndentingNewLine]", 
+    \(Simplify[
+      Series[T[Normal[Series[\(T[f]\)[x], {x, 0, 4}]]], {x, 0, 
+          4}]]\)}], "Input"],
+
+Cell[BoxData[
+    InterpretationBox[
+      RowBox[{\(a\ \((1 - a\ b + a\^3\ c)\)\ \[Alpha]\), 
+        "+", \(\(2\ a\ b\ \((b - 2\ a\^2\ c)\)\ x\^2\)\/\[Alpha]\), 
+        "-", \(\(\((b\^3 + 2\ a\ b\ c - 6\ a\^2\ b\^2\ c - 
+                  4\ a\^3\ c\^2)\)\ x\^4\)\/\[Alpha]\^3\), "+", 
+        InterpretationBox[\(O[x]\^5\),
+          SeriesData[ x, 0, {}, 0, 5, 1]]}],
+      SeriesData[ x, 0, {
+        Times[ a, 
+          Plus[ 1, 
+            Times[ -1, a, b], 
+            Times[ 
+              Power[ a, 3], c]], \[Alpha]], 0, 
+        Times[ 2, a, b, 
+          Plus[ b, 
+            Times[ -2, 
+              Power[ a, 2], c]], 
+          Power[ \[Alpha], -1]], 0, 
+        Times[ -1, 
+          Plus[ 
+            Power[ b, 3], 
+            Times[ 2, a, b, c], 
+            Times[ -6, 
+              Power[ a, 2], 
+              Power[ b, 2], c], 
+            Times[ -4, 
+              Power[ a, 3], 
+              Power[ c, 2]]], 
+          Power[ \[Alpha], -3]]}, 0, 5, 1]]], "Output"],
+
+Cell[BoxData[
+    InterpretationBox[
+      RowBox[{\(T[a\ \((1 - a\ b + a\^3\ c)\)\ \[Alpha]]\), "-", 
+        FractionBox[
+          RowBox[{"2", " ", 
+            RowBox[{"(", 
+              RowBox[{"a", " ", "b", " ", \((\(-b\) + 2\ a\^2\ c)\), " ", 
+                RowBox[{
+                  SuperscriptBox["T", "\[Prime]",
+                    MultilineFunction->None], 
+                  "[", \(a\ \((1 - a\ b + a\^3\ c)\)\ \[Alpha]\), "]"}]}], 
+              ")"}], " ", \(x\^2\)}], "\[Alpha]"], "+", 
+        FractionBox[
+          RowBox[{
+            RowBox[{"(", 
+              RowBox[{
+                
+                RowBox[{\(-\((b\^3 + 2\ a\ b\ c - 6\ a\^2\ b\^2\ c - 
+                        4\ a\^3\ c\^2)\)\), " ", 
+                  RowBox[{
+                    SuperscriptBox["T", "\[Prime]",
+                      MultilineFunction->None], 
+                    "[", \(a\ \((1 - a\ b + a\^3\ c)\)\ \[Alpha]\), "]"}]}], 
+                "+", 
+                RowBox[{
+                "2", " ", \(a\^2\), " ", \(b\^2\), 
+                  " ", \(\((b - 2\ a\^2\ c)\)\^2\), " ", "\[Alpha]", " ", 
+                  RowBox[{
+                    SuperscriptBox["T", "\[Prime]\[Prime]",
+                      MultilineFunction->None], 
+                    "[", \(a\ \((1 - a\ b + a\^3\ c)\)\ \[Alpha]\), "]"}]}]}],
+               ")"}], " ", \(x\^4\)}], \(\[Alpha]\^3\)], "+", 
+        InterpretationBox[\(O[x]\^5\),
+          SeriesData[ x, 0, {}, 0, 5, 1]]}],
+      SeriesData[ x, 0, {
+        T[ 
+          Times[ a, 
+            Plus[ 1, 
+              Times[ -1, a, b], 
+              Times[ 
+                Power[ a, 3], c]], \[Alpha]]], 0, 
+        Times[ -2, a, b, 
+          Plus[ 
+            Times[ -1, b], 
+            Times[ 2, 
+              Power[ a, 2], c]], 
+          Power[ \[Alpha], -1], 
+          Derivative[ 1][ T][ 
+            Times[ a, 
+              Plus[ 1, 
+                Times[ -1, a, b], 
+                Times[ 
+                  Power[ a, 3], c]], \[Alpha]]]], 0, 
+        Times[ 
+          Power[ \[Alpha], -3], 
+          Plus[ 
+            Times[ -1, 
+              Plus[ 
+                Power[ b, 3], 
+                Times[ 2, a, b, c], 
+                Times[ -6, 
+                  Power[ a, 2], 
+                  Power[ b, 2], c], 
+                Times[ -4, 
+                  Power[ a, 3], 
+                  Power[ c, 2]]], 
+              Derivative[ 1][ T][ 
+                Times[ a, 
+                  Plus[ 1, 
+                    Times[ -1, a, b], 
+                    Times[ 
+                      Power[ a, 3], c]], \[Alpha]]]], 
+            Times[ 2, 
+              Power[ a, 2], 
+              Power[ b, 2], 
+              Power[ 
+                Plus[ b, 
+                  Times[ -2, 
+                    Power[ a, 2], c]], 2], \[Alpha], 
+              Derivative[ 2][ T][ 
+                Times[ a, 
+                  Plus[ 1, 
+                    Times[ -1, a, b], 
+                    Times[ 
+                      Power[ a, 3], c]], \[Alpha]]]]]]}, 0, 5, 1]]], "Output"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{\(amap[a_, b_, c_] := 
+      a \((1 - a\ b + a\^3\ c)\)\ \[Alpha]\), "\[IndentingNewLine]", \(bmap[
+        a_, b_, c_] := \(-\(\(2\ a\ b\ \((b - 
+                  2\ a\^2\ c)\)\)\/\[Alpha]\)\)\), "\[IndentingNewLine]", \
+\(cmap[a_, b_, 
+        c_] := \(-\(\((b\^3 + 2\ a\ b\ c - 6\ a\^2\ b\^2\ c - 
+                4\ a\^3\ c\^2)\)\/\[Alpha]\^3\)\)\), "\[IndentingNewLine]", 
+    RowBox[{\(jacmatrix[a_, b_, c_]\), ":=", 
+      RowBox[{
+        RowBox[{"(", GridBox[{
+              {\(D[amap[aa, bb, cc], aa]\), \(D[amap[aa, bb, cc], bb]\), \(D[
+                  amap[aa, bb, cc], cc]\)},
+              {\(D[bmap[aa, bb, cc], aa]\), \(D[bmap[aa, bb, cc], bb]\), \(D[
+                  bmap[aa, bb, cc], cc]\)},
+              {\(D[cmap[aa, bb, cc], aa]\), \(D[cmap[aa, bb, cc], bb]\), \(D[
+                  cmap[aa, bb, cc], cc]\)}
+              }], ")"}], 
+        "/.", \({cc \[Rule] c, aa \[Rule] a, 
+          bb \[Rule] b}\)}]}], "\[IndentingNewLine]", \(Simplify[
+      Det[jacmatrix[a, b, c]]]\), "\[IndentingNewLine]", \(f2[x_] := 
+      amap[a, b, c] - bmap[a, b, c]*x\^2 + 
+        cmap[a, b, c]*x\^4\), "\[IndentingNewLine]", \(Simplify[
+      Series[\(T[f2]\)[x], {x, 0, 4}]]\)}], "Input"],
+
+Cell[BoxData[
+    \(\(2\ a\^2\ \((9\ a\^2\ b\^4 + 6\ a\ b\^3\ \((\(-2\) + a\^3\ c)\) + 8\ a\
+\^4\ c\^2\ \((2 + 5\ a\^3\ c)\) - 8\ a\^2\ b\ c\ \((2 + 7\ a\^3\ c)\) + b\^2\ \
+\((4 + 18\ a\^3\ c)\))\)\)\/\[Alpha]\^3\)], "Output"],
+
+Cell[BoxData[
+    InterpretationBox[
+      RowBox[{\(\(T[f2]\)[0]\), "+", 
+        RowBox[{
+          RowBox[{
+            SuperscriptBox[\(T[f2]\), "\[Prime]",
+              MultilineFunction->None], "[", "0", "]"}], " ", "x"}], "+", 
+        RowBox[{\(1\/2\), " ", 
+          RowBox[{
+            SuperscriptBox[\(T[f2]\), "\[Prime]\[Prime]",
+              MultilineFunction->None], "[", "0", "]"}], " ", \(x\^2\)}], "+",
+         
+        RowBox[{\(1\/6\), " ", 
+          RowBox[{
+            SuperscriptBox[\(T[f2]\), 
+              TagBox[\((3)\),
+                Derivative],
+              MultilineFunction->None], "[", "0", "]"}], " ", \(x\^3\)}], "+",
+         
+        RowBox[{\(1\/24\), " ", 
+          RowBox[{
+            SuperscriptBox[\(T[f2]\), 
+              TagBox[\((4)\),
+                Derivative],
+              MultilineFunction->None], "[", "0", "]"}], " ", \(x\^4\)}], "+",
+         
+        InterpretationBox[\(O[x]\^5\),
+          SeriesData[ x, 0, {}, 0, 5, 1]]}],
+      SeriesData[ x, 0, {
+        T[ f2][ 0], 
+        Derivative[ 1][ 
+          T[ f2]][ 0], 
+        Times[ 
+          Rational[ 1, 2], 
+          Derivative[ 2][ 
+            T[ f2]][ 0]], 
+        Times[ 
+          Rational[ 1, 6], 
+          Derivative[ 3][ 
+            T[ f2]][ 0]], 
+        Times[ 
+          Rational[ 1, 24], 
+          Derivative[ 4][ 
+            T[ f2]][ 0]]}, 0, 5, 1]]], "Output"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+    \(Solve[{a \[Equal] 
+          a\ \((1 - a\ b)\)\ \((1 + 2\ a\^2\ b\ \((b)\)\ \((1 - a\ b)\) + 
+                a\^3\ \((1 - a\ b)\)\^3\ \((\(-b\^3\))\))\)\ \[Alpha]\^2, 
+        b == \(8\ a\^3\ b\ \((b)\)\ \((1 - a\ b)\)\ \((b\ \((b)\) + a\ \((1 - \
+a\ b)\)\^2\ \((\(-b\^3\))\))\)\)\/\[Alpha]\^2, 
+        0 == \(1\/\[Alpha]\^6\) \((4\ a\^2\ \((a\ \((1 - a\ b)\)\^2\ \
+\((\(-b\^3\))\)\ \((7\ a\ b\^4 - b\^3\ \((1)\))\) + 
+                    b\ \((b)\)\ \((2\ a\ b\^2\ \((b)\)\^2 + \((1 - 
+                                a\ b)\)\ \((\(-b\^3\))\))\))\))\)}, {a, 
+        b}]\)], "Input"],
+
+Cell[BoxData[
+    \({{a \[Rule] 0.`, b \[Rule] 0.`}, {b \[Rule] 0.`, 
+        a \[Rule] 0.`}, {b \[Rule] 0.`, a \[Rule] 0.`}}\)], "Output"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+    \(fixedaeq := a == amap[a, b, c]\), "\[IndentingNewLine]", 
+    \(fixedbeq := b \[Equal] bmap[a, b, c]\), "\[IndentingNewLine]", 
+    \(fixedceq := c \[Equal] cmap[a, b, c]\), "\[IndentingNewLine]", 
+    \(difa := 1 \[Equal] D[amap[a, b, c], a]\), "\[IndentingNewLine]", 
+    \(difb := 1 \[Equal] D[bmap[a, b, c], b]\), "\[IndentingNewLine]", 
+    \(difc := 1 \[Equal] D[cmap[a, b, c], c]\), "\[IndentingNewLine]", 
+    \(Reduce[{fixedaeq, fixedbeq, fixedceq}, \[Alpha], {a, b, 
+        c}]\), "\[IndentingNewLine]", 
+    \(N[Reduce[{fixedaeq, fixedbeq, fixedceq}, \[Alpha], {a, b, 
+          c}]]\)}], "Input"],
+
+Cell[BoxData[
+    \(\[Alpha] == 
+        1 || \[Alpha] == \@\(1\/2\ \((\((9 + \@273)\)\^\(1/3\)\/3\^\(2/3\) - \
+4\/\((3\ \((9 + \@273)\))\)\^\(1/3\))\)\) - \@\(1\/2\ \((\(-\(\((9 + \@273)\)\
+\^\(1/3\)\/3\^\(2/3\)\)\) + 4\/\((3\ \((9 + \@273)\))\)\^\(1/3\) - \
+2\/\@\(1\/2\ \((\((9 + \@273)\)\^\(1/3\)\/3\^\(2/3\) - 4\/\((3\ \((9 + \@273)\
+\))\)\^\(1/3\))\)\))\)\) || \[Alpha] == \@\(1\/2\ \((\((9 + \@273)\)\^\(1/3\)\
+\/3\^\(2/3\) - 4\/\((3\ \((9 + \@273)\))\)\^\(1/3\))\)\) + \@\(1\/2\ \((\(-\(\
+\((9 + \@273)\)\^\(1/3\)\/3\^\(2/3\)\)\) + 4\/\((3\ \((9 + \@273)\))\)\^\(1/3\
+\) - 2\/\@\(1\/2\ \((\((9 + \@273)\)\^\(1/3\)\/3\^\(2/3\) - 4\/\((3\ \((9 + \
+\@273)\))\)\^\(1/3\))\)\))\)\) || \[Alpha] == \(-\@\(1\/2\ \((\((9 + \@273)\)\
+\^\(1/3\)\/3\^\(2/3\) - 4\/\((3\ \((9 + \@273)\))\)\^\(1/3\))\)\)\) - \
+\@\(1\/2\ \((\(-\(\((9 + \@273)\)\^\(1/3\)\/3\^\(2/3\)\)\) + 4\/\((3\ \((9 + \
+\@273)\))\)\^\(1/3\) + 2\/\@\(1\/2\ \((\((9 + \@273)\)\^\(1/3\)\/3\^\(2/3\) - \
+4\/\((3\ \((9 + \@273)\))\)\^\(1/3\))\)\))\)\) || \[Alpha] == \(-\@\(1\/2\ \
+\((\((9 + \@273)\)\^\(1/3\)\/3\^\(2/3\) - 4\/\((3\ \((9 + \
+\@273)\))\)\^\(1/3\))\)\)\) + \@\(1\/2\ \((\(-\(\((9 + \@273)\)\^\(1/3\)\/3\^\
+\(2/3\)\)\) + 4\/\((3\ \((9 + \@273)\))\)\^\(1/3\) + 2\/\@\(1\/2\ \((\((9 + \
+\@273)\)\^\(1/3\)\/3\^\(2/3\) - 4\/\((3\ \((9 + \
+\@273)\))\)\^\(1/3\))\)\))\)\) || 
+      Root[128 - 384\ #1 + 240\ #1\^2 + 168\ #1\^3 - 104\ #1\^4 - 60\ #1\^5 + 
+              3\ #1\^6 + 4\ #1\^7 &, 1] == \[Alpha] || 
+      Root[128 - 384\ #1 + 240\ #1\^2 + 168\ #1\^3 - 104\ #1\^4 - 60\ #1\^5 + 
+              3\ #1\^6 + 4\ #1\^7 &, 2] == \[Alpha] || 
+      Root[128 - 384\ #1 + 240\ #1\^2 + 168\ #1\^3 - 104\ #1\^4 - 60\ #1\^5 + 
+              3\ #1\^6 + 4\ #1\^7 &, 3] == \[Alpha] || 
+      Root[128 - 384\ #1 + 240\ #1\^2 + 168\ #1\^3 - 104\ #1\^4 - 60\ #1\^5 + 
+              3\ #1\^6 + 4\ #1\^7 &, 4] == \[Alpha] || 
+      Root[128 - 384\ #1 + 240\ #1\^2 + 168\ #1\^3 - 104\ #1\^4 - 60\ #1\^5 + 
+              3\ #1\^6 + 4\ #1\^7 &, 5] == \[Alpha] || 
+      Root[128 - 384\ #1 + 240\ #1\^2 + 168\ #1\^3 - 104\ #1\^4 - 60\ #1\^5 + 
+              3\ #1\^6 + 4\ #1\^7 &, 6] == \[Alpha] || 
+      Root[128 - 384\ #1 + 240\ #1\^2 + 168\ #1\^3 - 104\ #1\^4 - 60\ #1\^5 + 
+              3\ #1\^6 + 4\ #1\^7 &, 7] == \[Alpha] || \[Alpha] \[NotEqual] 
+        0\)], "Output"],
+
+Cell[BoxData[
+    \(\[Alpha] == 
+        1.` || \[Alpha] == \(\(0.4865520566851641`\)\(\[InvisibleSpace]\)\) - 
+          1.5139390484528175`\ \[ImaginaryI] || \[Alpha] == \
+\(\(0.4865520566851641`\)\(\[InvisibleSpace]\)\) + 
+          1.5139390484528175`\ \[ImaginaryI] || \[Alpha] == \
+\(-1.8350866816396354`\) || \[Alpha] == 
+        0.8619825682693071` || \(-2.534030094712464`\) == \[Alpha] || 
+      0.705863210763866` == \[Alpha] || 
+      3.9163409965032145` == \[Alpha] || \(-2.246845833517764`\) - 
+          1.2556001109864312`\ \[ImaginaryI] == \[Alpha] || \
+\(-2.246845833517764`\) + 
+          1.2556001109864312`\ \[ImaginaryI] == \[Alpha] || \
+\(\(0.8277587772404558`\)\(\[InvisibleSpace]\)\) - 
+          0.06601705265061322`\ \[ImaginaryI] == \[Alpha] || \
+\(\(0.8277587772404558`\)\(\[InvisibleSpace]\)\) + 
+          0.06601705265061322`\ \[ImaginaryI] == \[Alpha] || \[Alpha] \
+\[NotEqual] 0.`\)], "Output"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+    \(\[Gamma] := 1 - 1/\[Alpha] + \[Alpha]/4\), "\[IndentingNewLine]", 
+    \(fixedpteq := \[Alpha]\^3 - \[Alpha] - 24*\[Gamma]\^2 + 
+          32/\((\[Alpha] + 4*\[Gamma])\)*\[Gamma]\^3 \[Equal] 
+        0\), "\[IndentingNewLine]", 
+    \(NSolve[fixedpteq, \[Alpha]]\)}], "Input"],
+
+Cell[BoxData[
+    \({{\[Alpha] \[Rule] 
+          3.916340996503215`}, {\[Alpha] \[Rule] \(-2.246845833517764`\) + 
+            1.2556001109864285`\ \[ImaginaryI]}, {\[Alpha] \[Rule] \
+\(-2.246845833517764`\) - 
+            1.2556001109864285`\ \[ImaginaryI]}, {\[Alpha] \[Rule] \
+\(-2.5340300947124605`\)}, {\[Alpha] \[Rule] \(\(0.8277587772404837`\)\(\
+\[InvisibleSpace]\)\) + 
+            0.06601705265067608`\ \[ImaginaryI]}, {\[Alpha] \[Rule] \
+\(\(0.8277587772404837`\)\(\[InvisibleSpace]\)\) - 
+            0.06601705265067608`\ \[ImaginaryI]}, {\[Alpha] \[Rule] 
+          0.7058632107638094`}}\)], "Output"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+    RowBox[{"Eigenvalues", "[", 
+      RowBox[{"(", GridBox[{
+            {\(3.916340996503215/4\^\(1/3\)\), \(\(-2.5340300947124605\)/
+                4\^\(1/3\)\), \(0.7058632107638094/4\^\(1/3\)\)},
+            {"0", "0", "0"},
+            {\(\((4*\((3.916340996503215)\) - 
+                    4)\)/\((3.916340996503215)\)\^4\), \
+\(\((4*\((\(-2.5340300947124605\))\) - 
+                    4)\)/\((\(-2.5340300947124605\))\)\^4\), \
+\(\((4*\((0.7058632107638094)\) - 4)\)/\((0.7058632107638094)\)\^4\)}
+            }], ")"}], "]"}]], "Input"],
+
+Cell[BoxData[
+    \({\(-4.742499726310122`\), 2.4701986463709398`, 0.`}\)], "Output"]
+}, Open  ]],
+
+Cell[BoxData[{
+    RowBox[{
+      RowBox[{"T", 
+        RowBox[{"(", GridBox[{
+              {"a"},
+              {"0"},
+              {"c"}
+              }], ")"}]}], "=", 
+      RowBox[{"(", GridBox[{
+            {\(a\ \[Alpha] \((1 - a\^3\ c)\)\)},
+            {"0"},
+            {\(4  a\^3\ c/\[Alpha]\^3\)}
+            }], ")"}]}], "\[IndentingNewLine]", 
+    RowBox[{
+      RowBox[{"(", GridBox[{
+            {"a"},
+            {"0"},
+            {"c"}
+            }], ")"}], "=", 
+      RowBox[{"(", GridBox[{
+            {\(\(\ \)\(\[Alpha]/\@4\%3\)\)},
+            {"0"},
+            {\(\((4  \[Alpha] - 4)\)/\[Alpha]\^4\)}
+            }], ")"}]}]}], "Input"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+    RowBox[{"(", GridBox[{
+          {\(3.916340996503215/4\^\(1/3\)\), \(\(-2.5340300947124605\)/
+              4\^\(1/3\)\), \(0.7058632107638094/4\^\(1/3\)\)},
+          {"0", "0", "0"},
+          {\(\((4*\((3.916340996503215)\) - 
+                  4)\)/\((3.916340996503215)\)\^4\), \
+\(\((4*\((\(-2.5340300947124605\))\) - 
+                  4)\)/\((\(-2.5340300947124605\))\)\^4\), \
+\(\((4*\((0.7058632107638094)\) - 4)\)/\((0.7058632107638094)\)\^4\)}
+          }], ")"}], "\[IndentingNewLine]", 
+    RowBox[{"Eigenvalues", "[", 
+      RowBox[{"(", GridBox[{
+            {"2.4671", \(-1.5963\), "0.4447"},
+            {"0", "0", "0"},
+            {"0.0495", \(-0.3428\), \(-4.7394\)}
+            }], ")"}], "]"}], "\[IndentingNewLine]", 
+    RowBox[{"Eigenvalues", "[", 
+      RowBox[{"(", GridBox[{
+            {"2.4671", "0.4447", \(-1.5963\)},
+            {"0", "0", "0"},
+            {"0.0495", \(-4.7394\), \(-0.3428\)}
+            }], ")"}], "]"}], "\[IndentingNewLine]", 
+    RowBox[{"Eigenvalues", "[", 
+      RowBox[{"(", GridBox[{
+            {"0.4447", \(-1.5963\), "2.4671"},
+            {"0", "0", "0"},
+            {\(-4.7394\), \(-0.3428\), "0.0495"}
+            }], ")"}], "]"}], "\[IndentingNewLine]", 
+    RowBox[{"Eigenvalues", "[", 
+      RowBox[{"(", GridBox[{
+            {"0.4447", "2.4671", \(-1.5963\)},
+            {"0", "0", "0"},
+            {\(-4.7394\), "0.0495", \(-0.3428\)}
+            }], ")"}], "]"}], "\[IndentingNewLine]", 
+    RowBox[{"Eigenvalues", "[", 
+      RowBox[{"(", GridBox[{
+            {\(-1.5963\), "2.4671", "0.4447"},
+            {"0", "0", "0"},
+            {\(-0.3428\), "0.0495", \(-4.7394\)}
+            }], ")"}], "]"}], "\[IndentingNewLine]", 
+    RowBox[{"Eigenvalues", "[", 
+      RowBox[{"(", GridBox[{
+            {\(-1.5963\), "0.4447", "2.4671"},
+            {"0", "0", "0"},
+            {\(-0.3428\), \(-4.7394\), "0.0495"}
+            }], ")"}], "]"}]}], "Input"],
+
+Cell[BoxData[
+    \({{2.4671402300303327`, \(-1.5963389286976644`\), 
+        0.44466595879385257`}, {0, 0, 
+        0}, {0.04958796646402956`, \(-0.3428334281349138`\), \
+\(-4.739441309969515`\)}}\)], "Output"],
+
+Cell[BoxData[
+    \({\(-4.742453261305127`\), 2.4701532613051285`, 0.`}\)], "Output"],
+
+Cell[BoxData[
+    \({2.4386919181775757`, \(-0.3143919181775759`\), 0.`}\)], "Output"],
+
+Cell[BoxData[
+    \({\(\(0.2471`\)\(\[InvisibleSpace]\)\) + 
+        3.4137264067291624`\ \[ImaginaryI], \
+\(\(0.2471`\)\(\[InvisibleSpace]\)\) - 3.4137264067291624`\ \[ImaginaryI], 
+      0.`}\)], "Output"],
+
+Cell[BoxData[
+    \({2.829536561995145`, \(-2.727636561995145`\), 0.`}\)], "Output"],
+
+Cell[BoxData[
+    \({\(-4.690126664243396`\), \(-1.6455733357566045`\), 0.`}\)], "Output"],
+
+Cell[BoxData[
+    \({\(-0.7734000000000001`\) + 
+        0.41055751119666506`\ \[ImaginaryI], \(-0.7734000000000001`\) - 
+        0.41055751119666506`\ \[ImaginaryI], 0.`}\)], "Output"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+    \(Case\ 6\), "\[IndentingNewLine]", 
+    \(\(T[f_]\)[x_] := \[Alpha]*f[f[x/\[Alpha]]]\), "\[IndentingNewLine]", 
+    \(f[x_] := a - b*x\^2 + c*x\^4 + d*x\^6\), "\[IndentingNewLine]", 
+    \(Simplify[Series[\(T[f]\)[x], {x, 0, 6}]]\), "\[IndentingNewLine]", 
+    \(amap[a_, b_, c_, d_] := 
+      a\ \((1 - a\ b + a\^3\ c + 
+            a\^5\ d)\)\ \[Alpha]\), "\[IndentingNewLine]", 
+    \(bmap[a_, b_, c_, 
+        d_] := \(-\(\(2\ a\ b\ \((b - 2\ a\^2\ c - 
+                  3\ a\^4\ d)\)\)\/\[Alpha]\)\)\), "\[IndentingNewLine]", 
+    \(cmap[a_, b_, c_, 
+        d_] := \((\(-b\^3\) - 2\ a\ b\ c + 2\ a\^3\ c\ \((2\ c + 3\ a\^2\ \
+d)\) + 3\ b\^2\ \((2\ a\^2\ c + 5\ a\^4\ d)\))\)\/\[Alpha]\^3\), "\
+\[IndentingNewLine]", 
+    \(dmap[a_, b_, c_, 
+        d_] := \(2\ \((b\^2\ c + a\^3\ d\ \((2\ c + 3\ a\^2\ d)\) - 2\ a\ \
+b\^3\ \((c + 5\ a\^2\ d)\) - a\ b\ \((6\ a\ c\^2 + d + 15\ a\^3\ c\ d)\))\)\)\
+\/\[Alpha]\^5\), "\[IndentingNewLine]", 
+    \(fixedaeq := a == amap[a, b, c, d]\), "\[IndentingNewLine]", 
+    \(fixedbeq := b \[Equal] bmap[a, b, c, d]\), "\[IndentingNewLine]", 
+    \(fixedceq := c \[Equal] cmap[a, b, c, d]\), "\[IndentingNewLine]", 
+    \(fixeddeq := d \[Equal] dmap[a, b, c, d]\)}], "Input"],
+
+Cell[BoxData[
+    \(General::"spell1" \(\(:\)\(\ \)\) 
+      "Possible spelling error: new symbol name \"\!\(Case\)\" is similar to \
+existing symbol \"\!\(Cases\)\"."\)], "Message"],
+
+Cell[BoxData[
+    \(6\ Case\)], "Output"],
+
+Cell[BoxData[
+    InterpretationBox[
+      RowBox[{\(a\ \((1 - a\ b + a\^3\ c + a\^5\ d)\)\ \[Alpha]\), 
+        "+", \(\(2\ a\ b\ \((b - 2\ a\^2\ c - 
+                  3\ a\^4\ d)\)\ x\^2\)\/\[Alpha]\), 
+        "+", \(\(\((\(-b\^3\) - 2\ a\ b\ c + 
+                  2\ a\^3\ c\ \((2\ c + 3\ a\^2\ d)\) + 
+                  3\ b\^2\ \((2\ a\^2\ c + 
+                        5\ a\^4\ d)\))\)\ x\^4\)\/\[Alpha]\^3\), 
+        "+", \(\(2\ \((b\^2\ c + a\^3\ d\ \((2\ c + 3\ a\^2\ d)\) - 
+                  2\ a\ b\^3\ \((c + 5\ a\^2\ d)\) - 
+                  a\ b\ \((6\ a\ c\^2 + d + 
+                        15\ a\^3\ c\ d)\))\)\ x\^6\)\/\[Alpha]\^5\), "+", 
+        InterpretationBox[\(O[x]\^7\),
+          SeriesData[ x, 0, {}, 0, 7, 1]]}],
+      SeriesData[ x, 0, {
+        Times[ a, 
+          Plus[ 1, 
+            Times[ -1, a, b], 
+            Times[ 
+              Power[ a, 3], c], 
+            Times[ 
+              Power[ a, 5], d]], \[Alpha]], 0, 
+        Times[ 2, a, b, 
+          Plus[ b, 
+            Times[ -2, 
+              Power[ a, 2], c], 
+            Times[ -3, 
+              Power[ a, 4], d]], 
+          Power[ \[Alpha], -1]], 0, 
+        Times[ 
+          Plus[ 
+            Times[ -1, 
+              Power[ b, 3]], 
+            Times[ -2, a, b, c], 
+            Times[ 2, 
+              Power[ a, 3], c, 
+              Plus[ 
+                Times[ 2, c], 
+                Times[ 3, 
+                  Power[ a, 2], d]]], 
+            Times[ 3, 
+              Power[ b, 2], 
+              Plus[ 
+                Times[ 2, 
+                  Power[ a, 2], c], 
+                Times[ 5, 
+                  Power[ a, 4], d]]]], 
+          Power[ \[Alpha], -3]], 0, 
+        Times[ 2, 
+          Plus[ 
+            Times[ 
+              Power[ b, 2], c], 
+            Times[ 
+              Power[ a, 3], d, 
+              Plus[ 
+                Times[ 2, c], 
+                Times[ 3, 
+                  Power[ a, 2], d]]], 
+            Times[ -2, a, 
+              Power[ b, 3], 
+              Plus[ c, 
+                Times[ 5, 
+                  Power[ a, 2], d]]], 
+            Times[ -1, a, b, 
+              Plus[ 
+                Times[ 6, a, 
+                  Power[ c, 2]], d, 
+                Times[ 15, 
+                  Power[ a, 3], c, d]]]], 
+          Power[ \[Alpha], -5]]}, 0, 7, 1]]], "Output"],
+
+Cell[BoxData[
+    \(General::"spell1" \(\(:\)\(\ \)\) 
+      "Possible spelling error: new symbol name \"\!\(bmap\)\" is similar to \
+existing symbol \"\!\(amap\)\"."\)], "Message"],
+
+Cell[BoxData[
+    \(General::"spell" \(\(:\)\(\ \)\) 
+      "Possible spelling error: new symbol name \"\!\(cmap\)\" is similar to \
+existing symbols \!\({amap, bmap}\)."\)], "Message"],
+
+Cell[BoxData[
+    \(General::"spell" \(\(:\)\(\ \)\) 
+      "Possible spelling error: new symbol name \"\!\(dmap\)\" is similar to \
+existing symbols \!\({amap, bmap, cmap}\)."\)], "Message"],
+
+Cell[BoxData[
+    \(General::"spell1" \(\(:\)\(\ \)\) 
+      "Possible spelling error: new symbol name \"\!\(fixedbeq\)\" is similar \
+to existing symbol \"\!\(fixedaeq\)\"."\)], "Message"],
+
+Cell[BoxData[
+    \(General::"spell" \(\(:\)\(\ \)\) 
+      "Possible spelling error: new symbol name \"\!\(fixedceq\)\" is similar \
+to existing symbols \!\({fixedaeq, fixedbeq}\)."\)], "Message"],
+
+Cell[BoxData[
+    \(General::"spell" \(\(:\)\(\ \)\) 
+      "Possible spelling error: new symbol name \"\!\(fixeddeq\)\" is similar \
+to existing symbols \!\({fixedaeq, fixedbeq, fixedceq}\)."\)], "Message"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+    \(N[Reduce[{fixedaeq, fixedbeq, fixedceq, fixeddeq}, \[Alpha], {a, b, c, 
+          d}]]\)], "Input"],
+
+Cell[BoxData[
+    \($Aborted\)], "Output"],
+
+Cell[BoxData[
+    \($Aborted\)], "Output"]
+}, Open  ]]
+},
+FrontEndVersion->"4.0 for Microsoft Windows",
+ScreenRectangle->{{0, 940}, {0, 729}},
+WindowSize->{828, 570},
+WindowMargins->{{2, Automatic}, {Automatic, 0}},
+PrintingCopies->1,
+PrintingPageRange->{Automatic, Automatic}
+]
+
+
+(***********************************************************************
+Cached data follows.  If you edit this Notebook file directly, not using
+Mathematica, you must remove the line containing CacheID at the top of 
+the file.  The cache data will then be recreated when you save this file 
+from within Mathematica.
+***********************************************************************)
+
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+
+(*NotebookFileOutline
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[1739, 51, 335, 6, 90, "Input"],
+Cell[2077, 59, 999, 29, 45, "Output"],
+Cell[3079, 90, 3049, 84, 86, "Output"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[6165, 179, 1219, 22, 238, "Input"],
+Cell[7387, 203, 226, 3, 45, "Output"],
+Cell[7616, 208, 1407, 43, 42, "Output"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[9060, 256, 606, 10, 101, "Input"],
+Cell[9669, 268, 139, 2, 29, "Output"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[9845, 275, 630, 10, 170, "Input"],
+Cell[10478, 287, 2332, 34, 939, "Output"],
+Cell[12813, 323, 928, 17, 67, "Output"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[13778, 345, 297, 5, 70, "Input"],
+Cell[14078, 352, 616, 11, 48, "Output"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[14731, 368, 561, 11, 144, "Input"],
+Cell[15295, 381, 85, 1, 29, "Output"]
+}, Open  ]],
+Cell[15395, 385, 668, 23, 134, "Input"],
+
+Cell[CellGroupData[{
+Cell[16088, 412, 1953, 46, 437, "Input"],
+Cell[18044, 460, 211, 4, 29, "Output"],
+Cell[18258, 466, 85, 1, 29, "Output"],
+Cell[18346, 469, 86, 1, 29, "Output"],
+Cell[18435, 472, 207, 4, 29, "Output"],
+Cell[18645, 478, 84, 1, 29, "Output"],
+Cell[18732, 481, 90, 1, 29, "Output"],
+Cell[18825, 484, 185, 3, 29, "Output"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[19047, 492, 1236, 22, 302, "Input"],
+Cell[20286, 516, 182, 3, 24, "Message"],
+Cell[20471, 521, 41, 1, 29, "Output"],
+Cell[20515, 524, 2344, 70, 82, "Output"],
+Cell[22862, 596, 181, 3, 24, "Message"],
+Cell[23046, 601, 185, 3, 42, "Message"],
+Cell[23234, 606, 191, 3, 42, "Message"],
+Cell[23428, 611, 189, 3, 42, "Message"],
+Cell[23620, 616, 197, 3, 42, "Message"],
+Cell[23820, 621, 207, 3, 42, "Message"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[24064, 629, 119, 2, 30, "Input"],
+Cell[24186, 633, 42, 1, 29, "Output"],
+Cell[24231, 636, 42, 1, 29, "Output"]
+}, Open  ]]
+}
+]
+*)
+
+
+
+
+(***********************************************************************
+End of Mathematica Notebook file.
+***********************************************************************)
+
